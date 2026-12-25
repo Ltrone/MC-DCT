@@ -26,7 +26,7 @@
       background: #ffffff;
     }
     
-    #ifr{
+    #ifr {
       width: 100vw;
       height: 100vh;
     }
@@ -80,13 +80,14 @@
     var card1 = document.getElementById('card1')
     
     card1.addEventListener('click', function() {
-      history.pushState({}, '', '#a')
+      history.pushState({}, '', 'id=#fwqxx')
       body.style.left = '-32vh'
       tap.style.left = '0vh'
       ifr.src = 'index1.html'
     })
     
     window.addEventListener('popstate', function() {
+      history.back()
       body.style.left = '0vh'
       tap.style.left = '100vh'
     })
