@@ -1,67 +1,96 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>404</title>
-    <style>
-        .bx{
-            width: 0%;
-            height: 0%;
-            font-size: 32px;
-            font-weight: bold;
-            position: absolute;
-            top: 15%;
-            left: 55%;
-        }
-        .a1{
-            width: 0%;
-            height: 0%;
-            font-size: 32px;
-            font-weight: bold;
-            position: absolute;
-            top: 10%;
-            left: 37%;
-        }
-        .a2{
-            width: 0%;
-            height: 0%;
-            font-size: 32px;
-            font-weight: bold;
-            position: absolute;
-            top: 28%;
-            left: 54%;
-        }
-        .a3{
-            font-size: 80px;
-            color: #8f8f8f;
-            position: absolute;
-            top: 30%;
-            left: 32%;
-        }
-        .ab3{
-            font-size: 80px;
-            color: #8f8f8f;
-            position: absolute;
-            top: 30%;
-            left: 50%;
-        }
-        .a404{
-            color: #6f6f6f;
-            font-size: 80px;
-            font-weight:bold;
-            position: absolute;
-            top: 45%;
-            left: 32%;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DCT服务器-官网</title>
+  <style type="text/css" media="all">
+    * {
+      margin: 0;
+      transition: all 0.3s ease;
+    }
+    
+    body {
+      position: relative;
+      top: 0vw;
+      left: 0vh;
+    }
+    
+    #tap {
+      width: 100vw;
+      height: 100vh;
+      position: fixed;
+      top: 0vw;
+      left: 100vh;
+      background: #ffffff;
+    }
+    
+    #ifr{
+      width: 100vw;
+      height: 100vh;
+    }
+    
+    #imgs {
+      width: 90vw;
+      height: 180px;
+      border: 2px solid #888888;
+      margin: 32px auto;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .card {
+      width: 90vw;
+      height: 50px;
+      background: #dddddd;
+      border-radius: 10px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  </style>
 </head>
+
 <body>
-     <p class="bx">抱歉</p>
-     <p class="a2">⚠️</p>
-     <p class="a1">此页面不存在</p>
-     <p class="a3">＿</p>
-     <p class="ab3">＿</p>
-     <p class="a404">404</p>
+  <div id="tap">
+    <iframe src="" id="ifr" frameborder="0"></iframe>
+  </div>
+  <div id="imgs">
+    <h1>图片</h1>
+  </div>
+  <div class="card" id="card1">
+    <div>
+      服务器信息
+    </div>
+    <div>
+      >
+    </div>
+  </div>
+  <script type="text/javascript" charset="utf-8">
+    var body = document.querySelector('body')
+    var tap = document.getElementById('tap')
+    var ifr = document.getElementById('ifr')
+    var card1 = document.getElementById('card1')
+    
+    card1.addEventListener('click', function() {
+      history.pushState({}, '', '#a')
+      body.style.left = '-32vh'
+      tap.style.left = '0vh'
+      ifr.src = 'index1.html'
+    })
+    
+    window.addEventListener('popstate', function() {
+      body.style.left = '0vh'
+      tap.style.left = '100vh'
+    })
+  </script>
 </body>
+
 </html>
