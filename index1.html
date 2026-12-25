@@ -51,7 +51,7 @@
       <h2>服务器备份</h2>
     </div>
     <div>
-      <h5>最新时间：2026-12-25-19:38</h5>
+      <h5 id="h5time">加载中</h5>
     </div>
   </div>
   <div class="card" id="card2">
@@ -75,7 +75,18 @@
     </div>
   </div>
   <script type="text/javascript" charset="utf-8">
+    var h5time = document.getElementById('h5time')
     
+    in1api()
+    
+    function in1api() {
+      fetch('https://ltrone.github.io/MC-DCT/in1api.json')
+        .then(rel => rel.json())
+        .then(data => {
+          h5time.innerHTML = `最新时间：${data.time}`
+        })
+        .catch(() => setTimeout(in1api(), 200))
+        }
   </script>
 </body>
 
