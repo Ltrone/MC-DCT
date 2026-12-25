@@ -83,21 +83,26 @@
     var body = document.querySelector('body')
     var tap = document.getElementById('tap')
     var ifr = document.getElementById('ifr')
+    var obj = document.getElementById('obj')
     var card1 = document.getElementById('card1')
     
     document.title = 'DCT服务器-官网'
     
     card1.addEventListener('click', function() {
-      history.pushState({}, '', '#?id=fwqxx')
+      history.pushState({}, '', `#${Date.now()}`)
       body.style.left = '-32vh'
       tap.style.left = '0vh'
-      ifr.src = 'index1.html'
+      ifr.style.display = 'block'
+      ifr.src = `index1.html`
       document.title = `服务器信息-DCT服务器`
     })
     
     window.addEventListener('popstate', function() {
       body.style.left = '0vh'
       tap.style.left = '100vh'
+      setTimeout(function(){
+        ifr.style.display = 'none'
+      },100)
       document.title = `DCT服务器-官网`
     })
   </script>

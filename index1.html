@@ -80,13 +80,13 @@
     in1api()
     
     function in1api() {
-      fetch('https://ltrone.github.io/MC-DCT/in1api.json')
+      fetch('https://ltrone.github.io/MC-DCT/in1api.json?t=' + Date.now())
         .then(rel => rel.json())
         .then(data => {
           h5time.innerHTML = `最新时间：${data.time}`
         })
         .catch(() => setTimeout(in1api(), 200))
-        }
+    }
   </script>
 </body>
 
