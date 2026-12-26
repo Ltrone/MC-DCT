@@ -26,6 +26,11 @@
       background: #ffffff;
     }
     
+    #taps {
+      width: 100%;
+      height: 100%;
+    }
+    
     #ifr {
       width: 100%;
       height: 100%;
@@ -87,7 +92,9 @@
     <div id="divbtn">
       <button id="btn" type="submit">←</button>
     </div>
-    <iframe src="" id="ifr" frameborder="0" loading="lazy"></iframe>
+    <div id="taps">
+      <iframe src="" id="ifr" frameborder="0" loading="lazy"></iframe>
+    </div>
   </div>
   <div id="imgs">
     <img src="img1.jpg" alt="" />
@@ -100,9 +107,25 @@
       >
     </div>
   </div>
-  <div class="card">
+  <div class="card" id="card2">
     <div>
       服务器地图
+    </div>
+    <div>
+      >
+    </div>
+  </div>
+  <div class="card" id="card3">
+    <div>
+      服务器建筑工程
+    </div>
+    <div>
+      >
+    </div>
+  </div>
+  <div class="card" id="card">
+    <div>
+      敬请期待
     </div>
     <div>
       >
@@ -111,23 +134,39 @@
   <script type="text/javascript" charset="utf-8">
     var body = document.querySelector('body')
     var tap = document.getElementById('tap')
+    var taps = document.getElementById('taps')
     var ifr = document.getElementById('ifr')
     var btn = document.getElementById('btn')
     var card1 = document.getElementById('card1')
     
-    btn.addEventListener('click', function() {
-      history.back()
-    })
-    
     document.title = 'DCT服务器-官网'
     
     card1.addEventListener('click', function() {
-      history.pushState({}, '', `#${Date.now()}`)
+      history.pushState({}, '', '#id=fwqxx')
       body.style.left = '-32%'
       tap.style.left = '0%'
-      ifr.style.display = 'block'
-      ifr.src = `index1.html`
+      taps.innerHTML = `<iframe src="index1.html" id="ifr" frameborder=""></iframe>`
       document.title = `服务器信息-DCT服务器`
+    })
+    
+    card2.addEventListener('click', function() {
+      history.pushState({}, '', '#id=fwqmap')
+      body.style.left = '-32%'
+      tap.style.left = '0%'
+      taps.innerHTML = `<iframe src="index2.html" id="ifr" frameborder=""></iframe>`
+      document.title = `服务器地图-DCT服务器`
+    })
+    
+    card3.addEventListener('click', function() {
+      history.pushState({}, '', '#id=fwqcity')
+      body.style.left = '-32%'
+      tap.style.left = '0%'
+      taps.innerHTML = ``
+      document.title = `服务器建筑工程-DCT服务器`
+    })
+    
+    btn.addEventListener('click', function() {
+      history.back()
     })
     
     window.addEventListener('popstate', function() {
