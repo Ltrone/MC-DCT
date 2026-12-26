@@ -18,28 +18,28 @@
     }
     
     #tap {
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       position: fixed;
       top: 0vw;
-      left: 100vh;
+      left: 100%;
       background: #ffffff;
     }
     
     #ifr {
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
     }
     
-    #divbtn{
-      width: 100vw;
+    #divbtn {
+      width: 100%;
       height: 64px;
       display: flex;
       align-items: center;
       padding-left: 16px;
     }
     
-    #divbtn #btn{
+    #divbtn #btn {
       width: 64px;
       height: 32px;
       border: 0px;
@@ -50,8 +50,8 @@
     }
     
     #imgs {
-      width: 90vw;
-      height: 180px;
+      width: 90%;
+      height: 180%;
       border: 2px solid #888888;
       margin: 32px auto;
       border-radius: 10px;
@@ -67,11 +67,11 @@
     }
     
     .card {
-      width: 80vw;
+      width: 80%;
       height: 50px;
       background: #dddddd;
       border-radius: 10px;
-      margin: auto;
+      margin: 10px auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -100,6 +100,14 @@
       >
     </div>
   </div>
+  <div class="card">
+    <div>
+      服务器地图
+    </div>
+    <div>
+      >
+    </div>
+  </div>
   <script type="text/javascript" charset="utf-8">
     var body = document.querySelector('body')
     var tap = document.getElementById('tap')
@@ -107,7 +115,7 @@
     var btn = document.getElementById('btn')
     var card1 = document.getElementById('card1')
     
-    btn.addEventListener('click',function(){
+    btn.addEventListener('click', function() {
       history.back()
     })
     
@@ -115,19 +123,19 @@
     
     card1.addEventListener('click', function() {
       history.pushState({}, '', `#${Date.now()}`)
-      body.style.left = '-32vh'
-      tap.style.left = '0vh'
+      body.style.left = '-32%'
+      tap.style.left = '0%'
       ifr.style.display = 'block'
       ifr.src = `index1.html`
       document.title = `服务器信息-DCT服务器`
     })
     
     window.addEventListener('popstate', function() {
-      body.style.left = '0vh'
-      tap.style.left = '100vh'
-      setTimeout(function(){
+      body.style.left = '0%'
+      tap.style.left = '100%'
+      setTimeout(function() {
         ifr.style.display = 'none'
-      },100)
+      }, 100)
       document.title = `DCT服务器-官网`
     })
   </script>
