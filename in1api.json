@@ -1,4 +1,8 @@
 {
-  "code":"200",
-  "time":"2026-12-26-00:05"
+  "code": "200",
+  "time1": "2026-12-26-00:05",
+  "time2": "None",
+  "state": "0",
+  "server1": "高主频处理器(4.5GHz) &nbsp; 4G运存 &nbsp; 20G储存",
+  "server2": "入门处理器(3.0GHz) &nbsp; 5G运存 &nbsp; 20G储存"
 }
