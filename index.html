@@ -31,6 +31,24 @@
       height: 100vh;
     }
     
+    #divbtn{
+      width: 100vw;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding-left: 16px;
+    }
+    
+    #divbtn #btn{
+      width: 64px;
+      height: 32px;
+      border: 0px;
+      border-radius: 40px;
+      background: rgba(0, 0, 0, 0.3);
+      color: #eeeeee;
+      font-weight: bold;
+    }
+    
     #imgs {
       width: 90vw;
       height: 180px;
@@ -66,6 +84,9 @@
 
 <body>
   <div id="tap">
+    <div id="divbtn">
+      <button id="btn" type="submit">←</button>
+    </div>
     <iframe src="" id="ifr" frameborder="0" loading="lazy"></iframe>
   </div>
   <div id="imgs">
@@ -83,8 +104,12 @@
     var body = document.querySelector('body')
     var tap = document.getElementById('tap')
     var ifr = document.getElementById('ifr')
-    var obj = document.getElementById('obj')
+    var btn = document.getElementById('btn')
     var card1 = document.getElementById('card1')
+    
+    btn.addEventListener('click',function(){
+      history.back()
+    })
     
     document.title = 'DCT服务器-官网'
     
