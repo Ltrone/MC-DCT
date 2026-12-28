@@ -8,10 +8,12 @@
   <style type="text/css" media="all">
     * {
       margin: 0;
+      user-select: none;
       transition: all 0.3s ease;
     }
     
     body {
+      background: #1F1F1F;
       position: relative;
       top: 0vw;
       left: 0vh;
@@ -23,7 +25,7 @@
       position: fixed;
       top: 0vw;
       left: 100%;
-      background: #ffffff;
+      background: #1F1F1F;
     }
     
     #taps {
@@ -49,7 +51,7 @@
       height: 32px;
       border: 0px;
       border-radius: 40px;
-      background: rgba(0, 0, 0, 0.3);
+      background: #303030;
       color: #eeeeee;
       font-weight: bold;
     }
@@ -57,7 +59,7 @@
     #imgs {
       width: 90%;
       height: 28vh;
-      border: 2px solid #888888;
+      text-align: center;
       margin: 32px auto;
       border-radius: 10px;
       display: flex;
@@ -74,7 +76,8 @@
     .card {
       width: 80%;
       height: 50px;
-      background: #dddddd;
+      background: #303030;
+      color: #eeeeee;
       border-radius: 10px;
       margin: 10px auto;
       display: flex;
@@ -97,7 +100,7 @@
     </div>
   </div>
   <div id="imgs">
-    <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/Snowball_Showdown_Splash_NetBlog_1170x500.jpg" alt="" />
+    <img id="img" src="" alt="加载中" />
   </div>
   <div class="card" id="card1">
     <div>
@@ -140,6 +143,17 @@
     var card1 = document.getElementById('card1')
     
     document.title = 'DCT服务器-官网'
+    
+    imgsv()
+    
+    function imgsv() {
+      fetch('https://ltrone.github.io/MC-DCT/imgs.json?t=' + Date.now())
+        .then(rel => rel.json())
+        .then(data => {
+          img.src = data.imgs
+        })
+        .catch(() => setTimeout(imgsv, 100))
+    }
     
     card1.addEventListener('click', function() {
       history.pushState({}, '', '#id=fwqxx')

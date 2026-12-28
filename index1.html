@@ -15,7 +15,12 @@
   <style type="text/css" media="all">
     * {
       margin: 0;
+      user-select: none;
       transition: all 0.35s ease;
+    }
+    
+    body{
+      background: #1F1F1F;
     }
     
     .card {
@@ -25,7 +30,8 @@
       margin: 0 auto;
       margin-top: 16px;
       padding-left: 16px;
-      background: #dddddd;
+      background: #303030;
+      color: #eeeeee;
       display: flex;
       justify-content: space-evenly;
       flex-direction: column;
@@ -79,6 +85,7 @@
       fetch('https://ltrone.github.io/MC-DCT/in1api.json?t=' + Date.now())
         .then(rel => rel.json())
         .then(data => {
+          console.log(data)
           h5time1.innerHTML = `最新时间：${data.time1}`
           h5time2.innerHTML = `最新时间：${data.time2}`
           server1.innerHTML = `${data.server1}`
@@ -101,7 +108,7 @@
       <h6>状态：离线</h6>`
           }
         })
-        .catch(() => setTimeout(in1api(), 200))
+        .catch(() => setTimeout(in1api, 200))
     }
   </script>
 </body>

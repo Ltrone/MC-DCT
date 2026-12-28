@@ -5,12 +5,77 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title></title>
+  <style type="text/css" media="all">
+    * {
+      margin: 0;
+      user-select: none;
+      transition: all 0.35s ease;
+    }
+    
+    body {
+      background: #1F1F1F;
+    }
+    
+    #tz {
+      width: 100vw;
+      height: 32vh;
+      font-size: 12vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    #tz a {
+      color: #eeeeee;
+    }
+    
+    #name {
+      color: #eeeeee;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    
+    .names {
+      width: 90vw;
+      height: 64px;
+      background: #303030;
+      border-radius: 50px;
+      margin-top: 12px;
+      padding-left: 12px;
+      display: flex;
+      align-items: center;
+    }
+  </style>
 </head>
 
 <body>
-  <a href="https://www.chunkbase.com/apps/seed-map?#seed=-5869347631148518070&platform=bedrock_26_70&dimension=overworld&x=9&z=136&zoom=0.711" target="_blank">点击查看</a>
+  <div id="tz">
+    <a href="https://ltrone.github.io/MC-DCT/mmexport1798365900401.jpg" target="_blank">点击查看</a>
+  </div>
+  <div id="name">
+    感谢提供帮助的玩家
+    <div class="names" id="names1">
+      
+    </div>
+    <div class="names" id="names2">
+      
+    </div>
+  </div>
   <script type="text/javascript" charset="utf-8">
-  
+    name()
+    
+    function name() {
+      fetch('https://ltrone.github.io/MC-DCT/name.json?t=' + Date.now())
+        .then(rel => rel.json())
+        .then(data => {
+          names1.innerHTML = `地图区域可视化的贡献者：${data.name1}`
+          names2.innerHTML = `地图区域全能扫描王：${data.name2}`
+        })
+        .catch(() => setTimeout(name, 100))
+    }
   </script>
 </body>
 
