@@ -19,13 +19,13 @@
       transition: all 0.35s ease;
     }
     
-    body{
+    body {
       background: #1F1F1F;
     }
     
     .card {
       width: 90vw;
-      height: 120px;
+      height: 180px;
       border-radius: 10px;
       margin: 0 auto;
       margin-top: 16px;
@@ -36,10 +36,32 @@
       justify-content: space-evenly;
       flex-direction: column;
     }
+    
+    .cards{
+      width: 80vw;
+      color: #eeeeee;
+      font-weight: bold;
+      margin: 32px auto;
+    }
+    
+    .cards div{
+      margin: 16px auto;
+    }
   </style>
 </head>
 
 <body>
+  <div class="cards">
+    <div>
+      服务器名称：快乐大本营
+    </div>
+    <div>
+      服务器版本：1.26.71
+    </div>
+    <div>
+      白名单制服务器
+    </div>
+  </div>
   <div class="card" id="card1">
     <div>
       <h2>主服务器配置</h2>
@@ -50,13 +72,8 @@
     <div id="state1" style="display: flex;align-items: center;">
       
     </div>
-  </div>
-  <div class="card">
     <div>
-      <h2>服务器备份</h2>
-    </div>
-    <div>
-      <h5 id="h5time1">加载中</h5>
+      <h5 id="h5time1"></h5>
     </div>
   </div>
   <div class="card" id="card2">
@@ -68,11 +85,6 @@
     </div>
     <div id="state2" style="display: flex;align-items: center;">
       
-    </div>
-  </div>
-  <div class="card">
-    <div>
-      <h2>服务器备份</h2>
     </div>
     <div>
       <h5 id="h5time2"></h5>
@@ -86,8 +98,8 @@
         .then(rel => rel.json())
         .then(data => {
           console.log(data)
-          h5time1.innerHTML = `最新时间：${data.time1}`
-          h5time2.innerHTML = `最新时间：${data.time2}`
+          h5time1.innerHTML = `备份最新时间：${data.time1}`
+          h5time2.innerHTML = `备份最新时间：${data.time2}`
           server1.innerHTML = `${data.server1}`
           server2.innerHTML = `${data.server2}`
           server1.innerHTML = `${data.server1}`
